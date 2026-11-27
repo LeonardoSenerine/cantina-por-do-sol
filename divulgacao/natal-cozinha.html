@@ -1,25 +1,46 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><style>
 @font-face{font-family:YS;src:url(_fonts/young.ttf)}
 @font-face{font-family:HG;font-weight:400;src:url(_fonts/h4.ttf)}
+@font-face{font-family:HG;font-weight:500;src:url(_fonts/h5.ttf)}
 @font-face{font-family:HG;font-weight:600;src:url(_fonts/h6.ttf)}
 @page{size:210mm 297mm;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:HG,sans-serif;color:#23201D}
-.pg{width:210mm;height:297mm;overflow:hidden;background:#FBF9F5;padding:0 16mm;text-align:center}
-.ph{height:24mm;margin:0 -16mm;background:url(_fonts/salao-luzes.webp) 50% 40%/cover}
-.logo{height:14mm;margin-top:-7mm;position:relative;background:#FBF9F5;border-radius:50%;padding:1.5mm;box-sizing:content-box}
-.eyebrow{font-size:8pt;letter-spacing:.3em;text-transform:uppercase;color:#B5773C;font-weight:600;margin-top:2mm}
-h1{font-family:YS;font-weight:400;font-size:26pt;line-height:1.05;margin-top:1mm}
-.f{display:flex;justify-content:center;gap:10mm;font-size:12pt;margin-top:3mm}
-.f i{display:inline-block;width:42mm;border-bottom:.3mm solid #23201D}
-h2{display:flex;align-items:center;gap:4mm;font-weight:600;font-size:9.5pt;letter-spacing:.26em;text-transform:uppercase;color:#B5773C;margin-top:3mm}
-h2 i{flex:1;border-top:.25mm solid #E3B26A}h2 em{font-style:normal}
-.r{display:grid;grid-template-columns:7mm 1fr 22mm;gap:4mm;align-items:center;text-align:left;padding:.5mm 0;border-bottom:.2mm solid rgba(35,32,29,.25)}
-.cb{width:5.5mm;height:5.5mm;border:.5mm solid #23201D}
-.r b{font-family:YS;font-weight:400;font-size:13pt;display:block;line-height:1.15}
-.r small{font-size:10pt;line-height:1.2;color:#6b645c}
-.q{border-bottom:.3mm solid #23201D;height:4.5mm}
-.obs{margin-top:2mm;font-size:11pt;text-align:left;color:#6b645c}.obs div{border-bottom:.3mm solid #23201D;height:5mm}
+.pg{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#FBF9F5;text-align:center;padding:0 20mm}
+.dark{background:#23201D;color:#FBF9F5}
+.ph{height:64mm;margin:0 -20mm;background:url(_fonts/salao-luzes.webp) 50% 40%/cover}
+.logo{height:17mm;margin-top:-8.5mm;position:relative;background:#FBF9F5;border-radius:50%;padding:2mm;box-sizing:content-box}
+.dark .logo{background:#FBF9F5}
+.eyebrow{font-size:8.5pt;letter-spacing:.3em;text-transform:uppercase;color:#B5773C;font-weight:600;margin-top:6mm}
+.dark .eyebrow{color:#E3B26A}
+h1{font-family:YS;font-weight:400;font-size:44pt;line-height:1.02;margin-top:3mm}
+.orn{margin:5mm auto 0;width:22mm;border-top:.4mm solid #E3B26A}
+section{margin-top:13mm}
+h2{display:flex;align-items:center;gap:5mm;font-weight:600;font-size:9.5pt;letter-spacing:.28em;text-transform:uppercase;color:#B5773C}
+.dark h2{color:#E3B26A}
+h2 i{flex:1;border-top:.25mm solid #E3B26A}
+.g{display:grid;gap:7mm;margin-top:5mm;text-align:center}
+.d b{font-family:YS;font-weight:400;font-size:14.5pt;display:block;line-height:1.2}
+.d span{font-size:10.5pt;color:#6b645c;line-height:1.4;display:block;margin-top:1.5mm}
+.dark .d span{color:#cfc7bb}
+.big{gap:8mm;grid-template-columns:1fr!important;margin-top:6mm}
+.big .d b{font-size:21pt}.big .d span{font-size:12pt;margin-top:2mm}
+.foot{position:absolute;left:20mm;right:20mm;bottom:11mm;font-size:9pt;letter-spacing:.08em;color:#6b645c;border-top:.25mm solid #E3B26A;padding-top:3.5mm}
+.dark .foot{color:#cfc7bb}
+
+section{margin-top:5mm}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:4.5mm;text-align:left}
+.c{border:.25mm solid #E3B26A;padding:3mm 3.5mm 2.5mm}
+.c b{font-family:YS;font-weight:400;font-size:13.5pt;display:block;line-height:1.15;min-height:9mm}
+.c ol{list-style:none;margin-top:1.5mm}
+.c li{font-size:10.5pt;line-height:1.3;padding:.6mm 0;display:flex;gap:2.5mm;align-items:baseline;border-top:.2mm solid rgba(35,32,29,.15)}
+.dark .c li{border-color:rgba(251,249,245,.18)}
+.c u{text-decoration:none;font-weight:600;font-size:8.5pt;color:#B5773C;min-width:3.5mm}.dark .c u{color:#E3B26A}
+.c p{font-size:9.5pt;color:#6b645c;margin-top:2.5mm;display:flex;gap:2mm;align-items:flex-end}.dark .c p{color:#cfc7bb}
+.c p i{flex:1;border-bottom:.3mm solid currentColor}
+.note{font-size:9.5pt;color:#6b645c;margin-top:5mm}.dark .note{color:#cfc7bb}
+.ph{height:28mm}
+h1{font-size:30pt}
 </style><div class="pg"><div class="ph"></div><img class="logo" src="_fonts/logo.svg">
-<p class="eyebrow">Cantina Pôr do Sol · Cozinha</p><h1>Ceia de Natal</h1>
-<div class="f"><span>Data: <i></i></span><span>Responsável: <i></i></span></div><h2><i></i><em>Entradas · Canapés</em><i></i></h2><div class="r"><div class="cb"></div><div><b>Gorgonzola e pera</b><small>pão branco, creme de ricota e gorgonzola, pera, nozes, fio de mel</small></div><div class="q"></div></div><div class="r"><div class="cb"></div><div><b>Caponata</b><small>pão de grãos, caponata de berinjela</small></div><div class="q"></div></div><div class="r"><div class="cb"></div><div><b>Burrata e presunto cru</b><small>pão preto, creme de burrata, presunto cru, redução de balsâmico</small></div><div class="q"></div></div><h2><i></i><em>Saladas e pratos frios</em><i></i></h2><div class="r"><div class="cb"></div><div><b>Carpaccio</b><small>alcaparras, cebola roxa, parmesão, azeite e limão</small></div><div class="q"></div></div><div class="r"><div class="cb"></div><div><b>Maionese de massa verde</b><small>castanhas de caju</small></div><div class="q"></div></div><div class="r"><div class="cb"></div><div><b>Caprese</b><small>tomate, muçarela fresca, pesto de manjericão</small></div><div class="q"></div></div><h2><i></i><em>Acompanhamentos</em><i></i></h2><div class="r"><div class="cb"></div><div><b>Arroz natalino</b><small>cenoura crua em tiras, uvas-passas, amêndoas laminadas tostadas</small></div><div class="q"></div></div><div class="r"><div class="cb"></div><div><b>Farofa tropical</b><small>abacaxi e bacon</small></div><div class="q"></div></div><div class="r"><div class="cb"></div><div><b>Batatas rústicas</b><small>batatas pequenas, manteiga, ervas frescas</small></div><div class="q"></div></div><h2><i></i><em>Pratos principais</em><i></i></h2><div class="r"><div class="cb"></div><div><b>Tender</b><small>glaceado de mel, laranja e mostarda; pêssegos em calda</small></div><div class="q"></div></div><div class="r"><div class="cb"></div><div><b>Peru assado</b><small>tradicional ou recheado; molho do próprio assado</small></div><div class="q"></div></div><div class="r"><div class="cb"></div><div><b>Lombo suíno</b><small>molho de vinho branco e alecrim</small></div><div class="q"></div></div><h2><i></i><em>Sobremesas</em><i></i></h2><div class="r"><div class="cb"></div><div><b>Rabanadas</b><small>açúcar e canela</small></div><div class="q"></div></div><div class="r"><div class="cb"></div><div><b>Tiramisù</b><small>mascarpone, café, savoiardi, cacau</small></div><div class="q"></div></div><div class="r"><div class="cb"></div><div><b>Salada de frutas frescas</b><small>frutas da estação</small></div><div class="q"></div></div><div class="obs">Observações:<div></div></div></div></html>
+<p class="eyebrow">Cantina Pôr do Sol · Cozinha</p><h1>Guia de montagem</h1><div class="orn"></div><section><h2><i></i><em>Entradas · Canapés</em><i></i></h2><div class="g"><div class="c"><b>Gorgonzola e pera</b><ol><li><u>1</u>Pão branco</li><li><u>2</u>Creme de ricota e gorgonzola</li><li><u>3</u>Pera</li><li><u>4</u>Nozes</li><li><u>5</u>Fio de mel</li></ol><p>Qtd.: <i></i></p></div><div class="c"><b>Caponata</b><ol><li><u>1</u>Pão de grãos</li><li><u>2</u>Caponata de berinjela</li></ol><p>Qtd.: <i></i></p></div><div class="c"><b>Burrata e presunto cru</b><ol><li><u>1</u>Pão preto</li><li><u>2</u>Creme de burrata</li><li><u>3</u>Presunto cru</li><li><u>4</u>Redução de balsâmico</li></ol><p>Qtd.: <i></i></p></div></div></section><section><h2><i></i><em>Saladas e pratos frios</em><i></i></h2><div class="g"><div class="c"><b>Carpaccio tradicional</b><ol><li><u>1</u>Carpaccio de carne</li><li><u>2</u>Alcaparras</li><li><u>3</u>Cebola roxa picada</li><li><u>4</u>Parmesão ralado</li><li><u>5</u>Molho de azeite e limão</li></ol><p>Qtd.: <i></i></p></div><div class="c"><b>Maionese de massa verde</b><ol><li><u>1</u>Maionese de massa verde</li><li><u>2</u>Castanhas de caju</li></ol><p>Qtd.: <i></i></p></div><div class="c"><b>Salada Caprese</b><ol><li><u>1</u>Fatias de tomate fresco</li><li><u>2</u>Muçarela fresca</li><li><u>3</u>Pesto de manjericão</li></ol><p>Qtd.: <i></i></p></div></div></section><section><h2><i></i><em>Acompanhamentos</em><i></i></h2><div class="g"><div class="c"><b>Arroz natalino</b><ol><li><u>1</u>Arroz branco</li><li><u>2</u>Tirinhas finas de cenoura crua</li><li><u>3</u>Uvas-passas</li><li><u>4</u>Amêndoas laminadas tostadas</li></ol><p>Qtd.: <i></i></p></div><div class="c"><b>Farofa tropical</b><ol><li><u>1</u>Farofa</li><li><u>2</u>Abacaxi</li><li><u>3</u>Bacon</li></ol><p>Qtd.: <i></i></p></div><div class="c"><b>Batatas rústicas</b><ol><li><u>1</u>Batatas pequenas assadas</li><li><u>2</u>Manteiga</li><li><u>3</u>Ervas frescas</li></ol><p>Qtd.: <i></i></p></div></div></section></div><div class="pg dark"><div class="ph"></div><img class="logo" src="_fonts/logo.svg">
+<p class="eyebrow">Cantina Pôr do Sol · Cozinha</p><h1>Guia de montagem</h1><div class="orn"></div><section><h2><i></i><em>Pratos principais</em><i></i></h2><div class="g"><div class="c"><b>Tender natalino</b><ol><li><u>1</u>Tender</li><li><u>2</u>Glaceado de mel, laranja e mostarda</li><li><u>3</u>Pêssegos em calda para decorar</li></ol><p>Qtd.: <i></i></p></div><div class="c"><b>Peru assado</b><ol><li><u>1</u>Peru, tradicional ou recheado</li><li><u>2</u>Molho do próprio assado</li></ol><p>Qtd.: <i></i></p></div><div class="c"><b>Lombo suíno assado</b><ol><li><u>1</u>Lombo suíno assado</li><li><u>2</u>Molho de vinho branco e alecrim</li></ol><p>Qtd.: <i></i></p></div></div></section><section><h2><i></i><em>Sobremesas</em><i></i></h2><div class="g"><div class="c"><b>Rabanadas tradicionais</b><ol><li><u>1</u>Rabanadas</li><li><u>2</u>Açúcar e canela</li></ol><p>Qtd.: <i></i></p></div><div class="c"><b>Tiramisù clássico</b><ol><li><u>1</u>Biscoitos savoiardi</li><li><u>2</u>Café</li><li><u>3</u>Mascarpone</li><li><u>4</u>Cacau</li></ol><p>Qtd.: <i></i></p></div><div class="c"><b>Salada de frutas frescas</b><ol><li><u>1</u>Frutas frescas da estação</li></ol><p>Qtd.: <i></i></p></div></div></section><div class="note" style="text-align:center">Observações: ______________________________________________</div><div class="foot">Quantidades por prato: preencher conforme a produção do dia</div></div></html>
