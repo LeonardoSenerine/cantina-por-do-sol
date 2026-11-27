@@ -6,7 +6,7 @@
 @page{size:210mm 297mm;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:HG,sans-serif;color:#23201D}
-.pg{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#FBF9F5;padding:16mm 18mm}
+.pg{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#FBF9F5;padding:16mm 18mm}.pg>*{position:relative}.pg>.photo{position:absolute}
 .dark{background:#23201D;color:#FBF9F5}
 .logo{height:15mm;display:block}
 .dark .logo{filter:brightness(0) invert(1)}
@@ -24,12 +24,11 @@ h2{font-family:YS;font-weight:400;font-size:19pt;margin-top:8mm;padding-bottom:2
 .col{width:104mm}
 </style>
 <div class="pg">
- <img class="logo" src="_fonts/logo.svg">
- <div class="photo" style="left:0;right:0;top:0;height:0"></div>
- <p class="eyebrow" style="margin-top:10mm">Cantina Pôr do Sol · Lajeado Grande, SC</p>
+ <div class="photo" style="left:0;right:0;top:0;height:58mm;background-image:url(_fonts/salao-luzes.webp);background-position:50% 35%"></div><div class="photo" style="left:0;right:0;top:0;height:58mm;background:linear-gradient(rgba(35,32,29,.15),rgba(251,249,245,.0) 50%,#FBF9F5)"></div>
+ <img class="logo" src="_fonts/logo.svg" style="margin-top:40mm"><p class="eyebrow" style="margin-top:5mm">Cantina Pôr do Sol · Lajeado Grande, SC</p>
  <h1>Ceia de<br>Natal</h1>
- <div class="photo" style="right:0;top:0;width:78mm;height:150mm;background-image:url(_fonts/tabua.webp)"></div>
- <div class="col">
+ 
+ <div class="col" style="width:auto">
   <h2>Entradas · Canapés</h2>
   <div class="item"><b>Gorgonzola e pera</b><span>Pão branco com creme de ricota e gorgonzola, pera, nozes e um fio de mel.</span></div>
   <div class="item"><b>Caponata</b><span>Pão de grãos com caponata de berinjela.</span></div>
@@ -53,7 +52,7 @@ h2{font-family:YS;font-weight:400;font-size:19pt;margin-top:8mm;padding-bottom:2
 </div>
 <div class="pg dark">
  <img class="logo" src="_fonts/logo.svg">
- <div class="photo" style="left:0;right:0;bottom:0;height:110mm;background-image:url(_fonts/vista-tabua.webp);background-position:50% 90%"></div>
+ <div class="photo" style="left:0;right:0;bottom:0;height:70mm;background-image:url(_fonts/por-do-sol-salao.webp);background-position:50% 45%;opacity:.85"></div>
  <p class="eyebrow" style="margin-top:9mm">Do forno à mesa</p>
  <h1 style="font-size:34pt">Pratos principais</h1>
  <div style="width:150mm">
@@ -67,5 +66,5 @@ h2{font-family:YS;font-weight:400;font-size:19pt;margin-top:8mm;padding-bottom:2
   <div class="item"><b>Tiramisù clássico</b><span>Mascarpone, café, biscoitos savoiardi e cacau.</span></div>
   <div class="item"><b>Salada de frutas frescas</b><span>Seleção de frutas da estação.</span></div>
  </div>
- <div class="foot" style="bottom:116mm"><span>Reservas pelo WhatsApp (49) 98863-7476</span><span>@cantina_pordosol</span></div>
+ <div class="photo" style="left:0;right:0;bottom:0;height:70mm;background:linear-gradient(#23201D,rgba(35,32,29,0) 55%)"></div><div class="foot" style="bottom:80mm"><span>Reservas pelo WhatsApp (49) 98863-7476</span><span>@cantina_pordosol</span></div>
 </div></html>
