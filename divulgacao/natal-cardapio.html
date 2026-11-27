@@ -1,0 +1,71 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><style>
+@font-face{font-family:YS;src:url(_fonts/young.ttf)}
+@font-face{font-family:HG;font-weight:400;src:url(_fonts/h4.ttf)}
+@font-face{font-family:HG;font-weight:500;src:url(_fonts/h5.ttf)}
+@font-face{font-family:HG;font-weight:600;src:url(_fonts/h6.ttf)}
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:HG,sans-serif;color:#23201D}
+.pg{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#FBF9F5;padding:16mm 18mm}
+.dark{background:#23201D;color:#FBF9F5}
+.logo{height:15mm;display:block}
+.dark .logo{filter:brightness(0) invert(1)}
+.eyebrow{font-size:9pt;letter-spacing:.22em;text-transform:uppercase;color:#B5773C;font-weight:600}
+.dark .eyebrow{color:#E3B26A}
+h1{font-family:YS;font-weight:400;font-size:46pt;line-height:1;margin-top:4mm}
+h2{font-family:YS;font-weight:400;font-size:19pt;margin-top:8mm;padding-bottom:2.5mm;border-bottom:.4mm solid #E3B26A}
+.item{margin-top:4.2mm}
+.item b{font-family:YS;font-weight:400;font-size:12.5pt;display:block}
+.item span{font-size:10pt;color:#6b645c;line-height:1.35;display:block;margin-top:.8mm}
+.dark .item span{color:#cfc7bb}
+.photo{position:absolute;background-size:cover;background-position:center}
+.foot{position:absolute;left:18mm;right:18mm;bottom:12mm;font-size:9.5pt;display:flex;justify-content:space-between;border-top:.3mm solid rgba(35,32,29,.25);padding-top:3mm;color:#6b645c}
+.dark .foot{border-color:rgba(251,249,245,.25);color:#cfc7bb}
+.col{width:104mm}
+</style>
+<div class="pg">
+ <img class="logo" src="_fonts/logo.svg">
+ <div class="photo" style="left:0;right:0;top:0;height:0"></div>
+ <p class="eyebrow" style="margin-top:10mm">Cantina Pôr do Sol · Lajeado Grande, SC</p>
+ <h1>Ceia de<br>Natal</h1>
+ <div class="photo" style="right:0;top:0;width:78mm;height:150mm;background-image:url(_fonts/tabua.webp)"></div>
+ <div class="col">
+  <h2>Entradas · Canapés</h2>
+  <div class="item"><b>Gorgonzola e pera</b><span>Pão branco com creme de ricota e gorgonzola, pera, nozes e um fio de mel.</span></div>
+  <div class="item"><b>Caponata</b><span>Pão de grãos com caponata de berinjela.</span></div>
+  <div class="item"><b>Burrata e presunto cru</b><span>Pão preto com creme de burrata, presunto cru e redução de balsâmico.</span></div>
+ </div>
+ <div style="margin-top:0">
+  <h2 style="margin-top:9mm">Saladas e pratos frios</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7mm">
+   <div class="item"><b>Carpaccio tradicional</b><span>Alcaparras, cebola roxa picada, parmesão ralado e molho de azeite e limão.</span></div>
+   <div class="item"><b>Maionese de massa verde</b><span>Com castanhas de caju.</span></div>
+   <div class="item"><b>Salada Caprese</b><span>Fatias de tomate fresco, muçarela fresca e pesto de manjericão.</span></div>
+  </div>
+  <h2>Acompanhamentos</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7mm">
+   <div class="item"><b>Arroz natalino</b><span>Arroz branco com tirinhas finas de cenoura crua, uvas-passas e amêndoas laminadas tostadas.</span></div>
+   <div class="item"><b>Farofa tropical</b><span>Farofa de abacaxi com bacon.</span></div>
+   <div class="item"><b>Batatas rústicas</b><span>Batatas pequenas assadas com manteiga e ervas frescas.</span></div>
+  </div>
+ </div>
+ <div class="foot"><span>Reservas pelo WhatsApp (49) 98863-7476</span><span>@cantina_pordosol</span></div>
+</div>
+<div class="pg dark">
+ <img class="logo" src="_fonts/logo.svg">
+ <div class="photo" style="left:0;right:0;bottom:0;height:110mm;background-image:url(_fonts/vista-tabua.webp);background-position:50% 90%"></div>
+ <p class="eyebrow" style="margin-top:9mm">Do forno à mesa</p>
+ <h1 style="font-size:34pt">Pratos principais</h1>
+ <div style="width:150mm">
+  <div class="item" style="margin-top:7mm"><b style="font-size:15pt">Tender natalino</b><span style="font-size:11pt">Glaceado de mel, laranja e mostarda, decorado com pêssegos em calda.</span></div>
+  <div class="item"><b style="font-size:15pt">Peru assado</b><span style="font-size:11pt">Tradicional ou recheado, acompanhado de molho do próprio assado.</span></div>
+  <div class="item"><b style="font-size:15pt">Lombo suíno assado</b><span style="font-size:11pt">Com molho de vinho branco e alecrim.</span></div>
+ </div>
+ <h2 style="margin-top:9mm">Sobremesas</h2>
+ <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7mm">
+  <div class="item"><b>Rabanadas tradicionais</b><span>Finalizadas com açúcar e canela.</span></div>
+  <div class="item"><b>Tiramisù clássico</b><span>Mascarpone, café, biscoitos savoiardi e cacau.</span></div>
+  <div class="item"><b>Salada de frutas frescas</b><span>Seleção de frutas da estação.</span></div>
+ </div>
+ <div class="foot" style="bottom:116mm"><span>Reservas pelo WhatsApp (49) 98863-7476</span><span>@cantina_pordosol</span></div>
+</div></html>
