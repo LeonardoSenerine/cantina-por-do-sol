@@ -10,6 +10,7 @@ import Ambientes from './components/Ambientes'
 import Trabalho from './components/Trabalho'
 import Mapa from './components/Mapa'
 import Faq from './components/Faq'
+import Festas from './components/Festas'
 import Footer from './components/Footer'
 import ReserveDrawer from './components/ReserveDrawer'
 
@@ -35,6 +36,7 @@ export default function App() {
       <SideMenu open={menuOpen} onClose={closeMenu} onReserve={openReserve} />
       <main>
         <Hero onReserve={openReserve} />
+        <Festas />
         <Casa />
         <Ambientes />
         <Trabalho />

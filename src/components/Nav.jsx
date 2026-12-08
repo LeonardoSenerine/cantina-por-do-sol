@@ -6,6 +6,7 @@ import { HOURS, PHONE_LABEL, ADDRESS, SOCIAL } from '../data/site'
 
 const LINKS = [
   ['inicio', 'Início'],
+  ['festas', 'Natal e Réveillon'],
   ['casa', 'A casa'],
   ['ambientes', 'Ambientes'],
   ['trabalho', 'Nosso trabalho'],
