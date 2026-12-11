@@ -1,4 +1,4 @@
-import { ALMOCO, CAFE, KIDS, MESA, PIZZA, SATURDAY, SUNDAY, VISITA, WHATSAPP, srcSet } from '../data/site'
+import { ALMOCO, CAFE, CAFE_OFF, KIDS, MESA, PIZZA, SATURDAY, SUNDAY, VISITA, WHATSAPP, srcSet } from '../data/site'
 import { Arrow } from './Logo'
 import Roll from './Roll'
 import Price from './Price'
@@ -22,33 +22,38 @@ function Domingo({ onReserve }) {
   return (
     <section id="cafe" className="gutter py-24 md:py-36">
       <div className="mx-auto max-w-[1320px]">
-        <Head n="01" label="Sábado e domingo" title="Café colonial e almoço, do começo da manhã ao fim da tarde" />
+        {CAFE_OFF
+          ? <Head n="01" label="Domingo" title="Almoço de domingo, com tempero de família e vista para o vale" />
+          : <Head n="01" label="Sábado e domingo" title="Café colonial e almoço, do começo da manhã ao fim da tarde" />}
 
         <div className="mt-14 grid gap-14 md:mt-24 md:grid-cols-12 md:gap-8">
           {/* fotos: a mesa do café e, por cima, um detalhe da cuca */}
           <div className="md:col-span-5">
             <div data-img-reveal className="frame aspect-[4/5]">
               <img
-                src="./img/buffet-palmas.webp"
-                srcSet={srcSet('./img/buffet-palmas.webp')}
+                src={CAFE_OFF ? './img/salao-mesas.webp' : './img/buffet-palmas.webp'}
+                srcSet={srcSet(CAFE_OFF ? './img/salao-mesas.webp' : './img/buffet-palmas.webp')}
                 sizes="(min-width: 768px) 40vw, 100vw"
-                alt="Mesa do café colonial com folhagens, palmas douradas, cucas, pães e empadas"
+                alt={CAFE_OFF ? 'Salão de madeira da cantina com mesas postas e luzes acesas' : 'Mesa do café colonial com folhagens, palmas douradas, cucas, pães e empadas'}
                 loading="lazy"
               />
             </div>
             <div data-img-reveal className="frame relative -mt-20 ml-auto aspect-square w-[46%] border-8 border-cal md:-mr-10 md:-mt-28">
-              <img src="./img/buffet-cuca-800.webp" alt="Cuca da casa servida no café colonial" loading="lazy" />
+              {CAFE_OFF
+                ? <img src="./img/salao-janelas-800.webp" alt="Mesas junto às janelas do salão" loading="lazy" />
+                : <img src="./img/buffet-cuca-800.webp" alt="Cuca da casa servida no café colonial" loading="lazy" />}
             </div>
           </div>
 
           <div className="md:col-span-6 md:col-start-7">
             <p data-reveal className="serif text-[clamp(22px,2vw,28px)] leading-[1.35]">
-              <span>Domingo é dia de mesa farta. A casa abre cedo e o dia se divide em três momentos, cada um com o seu tempo. No sábado, o café colonial também é servido à tarde.</span>
+              <span>{CAFE_OFF ? 'Domingo é dia de mesa farta, com comida quente feita na cozinha da casa.' : 'Domingo é dia de mesa farta.'}</span>
+              {!CAFE_OFF && <span>  A casa abre cedo e o dia se divide em três momentos, cada um com o seu tempo. No sábado, o café colonial também é servido à tarde.</span>}
             </p>
 
             {/* o programa do domingo, na ordem do dia, e o café de sábado */}
             <ol data-reveal data-stagger="90" className="mt-10 border-b border-linha">
-              {[...SUNDAY, SATURDAY].map((m) => (
+              {[...SUNDAY, SATURDAY].filter(Boolean).map((m) => (
                 <li key={m.name} className="border-t border-linha py-6">
                   <div className="flex items-baseline justify-between gap-4">
                     <p className="text-[15px] font-medium tabular-nums text-pinus">{m.day}, {m.from} às {m.to}</p>
@@ -61,7 +66,7 @@ function Domingo({ onReserve }) {
             </ol>
             <p className="mt-4 text-[14px] text-pedra">Valores por pessoa. {KIDS}.</p>
 
-            <div data-reveal className="mt-12">
+            {!CAFE_OFF && <div data-reveal className="mt-12">
               <p className="text-[15px] font-medium">Na mesa, feito na casa</p>
               <ul className="serif mt-4 flex flex-wrap gap-x-2 gap-y-1 text-[clamp(20px,1.8vw,24px)] leading-snug">
                 {MESA.map((item, i) => (
@@ -72,14 +77,14 @@ function Domingo({ onReserve }) {
                 ))}
               </ul>
               <p className="mt-4 max-w-[480px] text-pedra">Receitas de família, preparadas na cozinha da casa. Cerca de 95% do que vai à mesa é de fabricação própria.</p>
-            </div>
+            </div>}
 
             <div data-reveal className="mt-10 flex flex-wrap gap-2.5">
-              <button type="button" onClick={() => onReserve(CAFE.id)} className="btn btn-ouro">
+              {!CAFE_OFF && <button type="button" onClick={() => onReserve(CAFE.id)} className="btn btn-ouro">
                 <Roll>Reservar o café colonial</Roll>
                 <span className="sq" aria-hidden="true"><Arrow /></span>
-              </button>
-              <button type="button" onClick={() => onReserve(ALMOCO.id)} className="btn btn-linha">
+              </button>}
+              <button type="button" onClick={() => onReserve(ALMOCO.id)} className={CAFE_OFF ? 'btn btn-ouro' : 'btn btn-linha'}>
                 <Roll>Reservar o almoço</Roll>
               </button>
             </div>

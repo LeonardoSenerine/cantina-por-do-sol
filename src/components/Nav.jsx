@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Wordmark, Arrow } from './Logo'
 import Roll from './Roll'
 import { gsap, useGSAP, scrollToId, getLenis, prefersReduced } from '../lib/motion'
-import { HOURS, PHONE_LABEL, ADDRESS, SOCIAL } from '../data/site'
+import { CAFE_OFF, HOURS, PHONE_LABEL, ADDRESS, SOCIAL } from '../data/site'
 
 const LINKS = [
   ['inicio', 'Início'],
@@ -10,8 +10,8 @@ const LINKS = [
   ['casa', 'A casa'],
   ['ambientes', 'Ambientes'],
   ['trabalho', 'Nosso trabalho'],
-  ['inauguracao', 'Novo espaço'],
-  ['cafe', 'Café e almoço'],
+  ...(CAFE_OFF ? [] : [['inauguracao', 'Novo espaço']]),
+  ['cafe', CAFE_OFF ? 'Almoço' : 'Café e almoço'],
   ['pizza', 'Rodízio de pizzas'],
   ['por-do-sol', 'Pôr do sol'],
   ['onde', 'Como chegar'],

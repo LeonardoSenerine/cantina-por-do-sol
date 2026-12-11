@@ -11,6 +11,7 @@ import Trabalho from './components/Trabalho'
 import Mapa from './components/Mapa'
 import Faq from './components/Faq'
 import Festas from './components/Festas'
+import { CAFE_OFF } from './data/site'
 import Footer from './components/Footer'
 import ReserveDrawer from './components/ReserveDrawer'
 
@@ -40,7 +41,7 @@ export default function App() {
         <Casa />
         <Ambientes />
         <Trabalho />
-        <Inauguracao onReserve={openReserve} />
+        {!CAFE_OFF && <Inauguracao onReserve={openReserve} />}
         <Servimos onReserve={openReserve} />
         <Mapa />
         <Faq />

@@ -72,7 +72,15 @@ export const PIZZA = {
   ],
 }
 
-export const EXPERIENCES = [CAFE, ALMOCO, PIZZA]
+// hoje, no fuso de quem visita (AAAA-MM-DD)
+const d0 = new Date()
+const TODAY = `${d0.getFullYear()}-${String(d0.getMonth() + 1).padStart(2, '0')}-${String(d0.getDate()).padStart(2, '0')}`
+
+// Café suspenso: enquanto houver data fechada à frente (até a última de closedDates),
+// o site esconde tudo do café e não deixa reservar. Depois volta sozinho.
+export const CAFE_OFF = TODAY <= (CAFE.closedDates?.at(-1) ?? '')
+
+export const EXPERIENCES = CAFE_OFF ? [ALMOCO, PIZZA] : [CAFE, ALMOCO, PIZZA]
 
 // valor da experiência num dia da semana (ou undefined se ela não acontece nesse dia)
 export const priceOn = (exp, weekday) => exp.prices.find((p) => p.weekdays.includes(weekday))
@@ -86,11 +94,11 @@ export const isClosedOn = (exp, date) => Boolean(exp.closedDates?.includes(date)
 // Aviso temporário no topo do site. Aparece até o fim do dia `until` e some sozinho depois.
 export const AVISO = {
   until: '2026-12-13',
-  text: 'Neste fim de semana (12 e 13/12) não teremos café colonial, nem de manhã nem à tarde. O almoço de domingo e o rodízio de pizzas seguem normalmente.',
+  text: 'Neste fim de semana (12 e 13/12) o almoço de domingo e o rodízio de pizzas seguem normalmente.',
 }
 
 // O domingo, na ordem do dia
-export const SUNDAY = [
+const SUNDAY_ALL = [
   {
     exp: CAFE,
     name: 'Café colonial da manhã',
@@ -119,9 +127,10 @@ export const SUNDAY = [
     text: 'A mesa se enche de novo para a tarde: bolos, cucas, empadas e frios, até o sol começar a baixar no horizonte.',
   },
 ]
+export const SUNDAY = CAFE_OFF ? SUNDAY_ALL.filter((m) => m.exp !== CAFE) : SUNDAY_ALL
 
-// O sábado à tarde, antes do rodízio
-export const SATURDAY = {
+// O sábado à tarde, antes do rodízio (null enquanto o café estiver suspenso)
+const SATURDAY_CAFE = {
   exp: CAFE,
   name: 'Café colonial de sábado',
   short: 'Café da tarde',
@@ -130,6 +139,7 @@ export const SATURDAY = {
   to: '17h',
   text: 'A mesa colonial também é servida no sábado à tarde: bolos, cucas, empadas e frios com a vista do vale, antes do rodízio da noite.',
 }
+export const SATURDAY = CAFE_OFF ? null : SATURDAY_CAFE
 
 // o que vai à mesa do café colonial
 export const MESA = ['Cucas', 'Pão caseiro', 'Empadas', 'Geleias', 'Bolos', 'Frios e salames', 'Bruschettas', 'Frutas']
@@ -141,13 +151,18 @@ export const VISITA = {
 }
 
 // resumo de horários usado no topo, no menu e no rodapé
-export const HOURS = [
-  { label: PIZZA.name, when: `${PIZZA.days}, ${PIZZA.hours}` },
-  { label: 'Café colonial e almoço', when: 'Domingos, 8h às 18h' },
-  { label: 'Café colonial de sábado', when: 'Sábados, 14h às 17h' },
-]
+export const HOURS = CAFE_OFF
+  ? [
+      { label: PIZZA.name, when: `${PIZZA.days}, ${PIZZA.hours}` },
+      { label: 'Almoço', when: 'Domingos, 11h às 14h30' },
+    ]
+  : [
+      { label: PIZZA.name, when: `${PIZZA.days}, ${PIZZA.hours}` },
+      { label: 'Café colonial e almoço', when: 'Domingos, 8h às 18h' },
+      { label: 'Café colonial de sábado', when: 'Sábados, 14h às 17h' },
+    ]
 
-export const FAQ = [
+const FAQ_ALL = [
   {
     q: 'Preciso reservar?',
     a: 'Recomendamos. A reserva é feita pelo WhatsApp: escolha a experiência, o dia e quantas pessoas vêm, e a gente confirma por lá.',
@@ -177,3 +192,12 @@ export const FAQ = [
     a: `${ADDRESS.line}, ${ADDRESS.city}. O mapa logo acima abre a rota no Google Maps.`,
   },
 ]
+
+// enquanto o café estiver suspenso, as respostas falam só do almoço e do rodízio
+const FAQ_SEM_CAFE = {
+  'Quanto custa?': `O almoço de domingo custa ${ALMOCO.prices[0].price} por pessoa. O rodízio de pizzas custa ${PIZZA.prices[0].price} na quinta e na sexta e ${PIZZA.prices[1].price} no sábado. ${KIDS}. A visitação custa ${VISITA.price} por pessoa.`,
+  'Quais são os horários?': 'Rodízio de pizzas de quinta a sábado, das 18h30 à meia-noite. Aos domingos, almoço das 11h às 14h30.',
+}
+export const FAQ = CAFE_OFF
+  ? FAQ_ALL.filter((f) => f.q !== 'O que é servido no café colonial?').map((f) => (FAQ_SEM_CAFE[f.q] ? { ...f, a: FAQ_SEM_CAFE[f.q] } : f))
+  : FAQ_ALL

@@ -1,4 +1,4 @@
-import { ADDRESS, PHONE_LABEL, PIZZA, SATURDAY, SOCIAL, SUNDAY, WHATSAPP } from '../data/site'
+import { ADDRESS, CAFE_OFF, PHONE_LABEL, PIZZA, SATURDAY, SOCIAL, SUNDAY, WHATSAPP } from '../data/site'
 import { Arrow, LogoMark } from './Logo'
 import Roll from './Roll'
 import { scrollToId } from '../lib/motion'
@@ -10,8 +10,8 @@ const NAV = [
   ['casa', 'A casa'],
   ['ambientes', 'Ambientes'],
   ['trabalho', 'Nosso trabalho'],
-  ['inauguracao', 'Novo espaço'],
-  ['cafe', 'Café e almoço'],
+  ...(CAFE_OFF ? [] : [['inauguracao', 'Novo espaço']]),
+  ['cafe', CAFE_OFF ? 'Almoço' : 'Café e almoço'],
   ['pizza', 'Rodízio de pizzas'],
   ['por-do-sol', 'Pôr do sol'],
   ['onde', 'Como chegar'],
@@ -40,8 +40,12 @@ export default function Footer({ onReserve }) {
               <p>{PIZZA.name}<br />{PIZZA.days}, {PIZZA.hours}</p>
               <p className="mt-3">Domingos</p>
               {SUNDAY.map((m) => <p key={m.name}>{m.exp.name}, {m.from} às {m.to}</p>)}
-              <p className="mt-3">Sábados</p>
-              <p>{SATURDAY.exp.name}, {SATURDAY.from} às {SATURDAY.to}</p>
+              {SATURDAY && (
+                <>
+                  <p className="mt-3">Sábados</p>
+                  <p>{SATURDAY.exp.name}, {SATURDAY.from} às {SATURDAY.to}</p>
+                </>
+              )}
             </div>
             <div className="md:col-span-3">
               <p className={h}>Contato</p>

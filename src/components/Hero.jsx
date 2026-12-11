@@ -2,14 +2,14 @@ import { Arrow } from './Logo'
 import Roll from './Roll'
 import Price from './Price'
 import { scrollToId } from '../lib/motion'
-import { AVISO, CAFE, KIDS, PIZZA, SATURDAY, SUNDAY } from '../data/site'
+import { ALMOCO, AVISO, CAFE, CAFE_OFF, KIDS, PIZZA, SATURDAY, SUNDAY } from '../data/site'
 
 // data de hoje no formato AAAA-MM-DD, no fuso de quem visita
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
 
 // o café da tarde acontece no sábado e no domingo, com horários diferentes
 const ROWS = SUNDAY.map((m) =>
-  m.short === SATURDAY.short
+  SATURDAY && m.short === SATURDAY.short
     ? { ...m, when: [`${SATURDAY.day}, ${SATURDAY.from} às ${SATURDAY.to}`, `${m.day}, ${m.from} às ${m.to}`] }
     : { ...m, when: [`${m.day}, ${m.from} às ${m.to}`] },
 )
@@ -28,9 +28,9 @@ export default function Hero({ onReserve }) {
             <p data-hero-fade className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] font-medium">
               <span className="flex items-center gap-2 text-pinus max-md:text-ouro">
                 <span className="block h-2 w-2 rounded-full bg-current" aria-hidden="true" />
-                Inauguração do novo espaço
+                {CAFE_OFF ? 'Natal e Réveillon na cantina' : 'Inauguração do novo espaço'}
               </span>
-              <span className="text-pedra max-md:text-cal/75">Sábado e domingo</span>
+              <span className="text-pedra max-md:text-cal/75">{CAFE_OFF ? 'Ceias de fim de ano' : 'Sábado e domingo'}</span>
             </p>
             <h1 data-hero-title className="mt-5 text-[clamp(38px,4.4vw,70px)]">
               Onde o sabor encontra uma vista inesquecível
@@ -41,7 +41,9 @@ export default function Hero({ onReserve }) {
               </p>
             )}
             <p data-hero-fade className="mt-6 max-w-[500px] text-[18px] text-pedra max-md:hidden">
-              O café colonial ganhou casa nova. No domingo, o dia tem três momentos, e o café da tarde agora também é servido no sábado:
+              {CAFE_OFF
+                ? 'Neste fim de semana, o domingo é de almoço com vista para o vale:'
+                : 'O café colonial ganhou casa nova. No domingo, o dia tem três momentos, e o café da tarde agora também é servido no sábado:'}
             </p>
 
             {/* os momentos do fim de semana, com dia, horário e valor */}
@@ -63,12 +65,12 @@ export default function Hero({ onReserve }) {
             </p>
 
             <div data-hero-fade className="mt-7 flex flex-wrap gap-2.5">
-              <button type="button" className="btn btn-ouro" onClick={() => onReserve(CAFE.id)}>
-                <Roll>Reservar o café ou almoço</Roll>
+              <button type="button" className="btn btn-ouro" onClick={() => onReserve(CAFE_OFF ? ALMOCO.id : CAFE.id)}>
+                <Roll>{CAFE_OFF ? 'Reservar o almoço' : 'Reservar o café ou almoço'}</Roll>
                 <span className="sq" aria-hidden="true"><Arrow /></span>
               </button>
-              <a href="#inauguracao" className="btn btn-linha max-md:border-cal/70 max-md:text-cal" onClick={(e) => { e.preventDefault(); scrollToId('inauguracao') }}>
-                <Roll>Conheça o novo espaço</Roll>
+              <a href={CAFE_OFF ? '#festas' : '#inauguracao'} className="btn btn-linha max-md:border-cal/70 max-md:text-cal" onClick={(e) => { e.preventDefault(); scrollToId(CAFE_OFF ? 'festas' : 'inauguracao') }}>
+                <Roll>{CAFE_OFF ? 'Ver a ceia de Natal e Réveillon' : 'Conheça o novo espaço'}</Roll>
               </a>
             </div>
 
