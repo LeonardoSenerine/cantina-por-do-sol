@@ -67,7 +67,7 @@ export default function Festas() {
           ))}
         </div>
 
-        <div data-reveal className="mt-14 flex flex-wrap gap-2.5">
+        <div data-reveal className="mt-14 btn-row flex flex-wrap gap-2.5">
           <a href={askLink} target="_blank" rel="noopener" className="btn btn-ouro">
             <Roll>Reservar a ceia</Roll>
             <span className="sq" aria-hidden="true"><Arrow /></span>

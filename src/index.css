@@ -79,6 +79,12 @@
   .btn-linha:hover { background: var(--color-basalto); color: var(--color-cal); }
   .btn-linha-clara { padding: 0 20px; border: 1px solid rgba(251, 249, 245, .55); color: var(--color-cal); transition: background-color .4s, color .4s; }
   .btn-linha-clara:hover { background: var(--color-cal); color: var(--color-basalto); }
+  /* no celular, os botões de cada grupo ocupam a largura toda e ficam alinhados */
+  @media (max-width: 767px) {
+    .btn-row { flex-direction: column; align-items: stretch; }
+    .btn-row > .btn { width: 100%; justify-content: center; }
+    .btn-row > .btn:has(.sq) { justify-content: space-between; }
+  }
 
   /* texto do botão rola para cima no :hover e a cópia entra por baixo (componente Roll) */
   .roll { position: relative; display: inline-block; overflow: hidden; vertical-align: top; line-height: 1.25; }

@@ -79,7 +79,7 @@ function Domingo({ onReserve }) {
               <p className="mt-4 max-w-[480px] text-pedra">Receitas de família, preparadas na cozinha da casa. Cerca de 95% do que vai à mesa é de fabricação própria.</p>
             </div>}
 
-            <div data-reveal className="mt-10 flex flex-wrap gap-2.5">
+            <div data-reveal className="mt-10 btn-row flex flex-wrap gap-2.5">
               {!CAFE_OFF && <button type="button" onClick={() => onReserve(CAFE.id)} className="btn btn-ouro">
                 <Roll>Reservar o café colonial</Roll>
                 <span className="sq" aria-hidden="true"><Arrow /></span>
@@ -198,7 +198,7 @@ function PorDoSol({ onReserve }) {
               <Price value={VISITA.price} className="text-[clamp(40px,4vw,52px)] leading-none" />
             </div>
             <p className="mt-4 text-pedra">{VISITA.text}</p>
-            <div className="mt-8 flex flex-wrap gap-2.5">
+            <div className="mt-8 btn-row flex flex-wrap gap-2.5">
               <a href={visitLink} target="_blank" rel="noopener" className="btn btn-ouro">
                 <Roll>Combinar visita</Roll>
                 <span className="sq" aria-hidden="true"><Arrow /></span>

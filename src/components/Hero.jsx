@@ -64,7 +64,7 @@ export default function Hero({ onReserve }) {
               Valor por pessoa, com reserva pelo WhatsApp. {KIDS}.
             </p>
 
-            <div data-hero-fade className="mt-7 flex flex-wrap gap-2.5">
+            <div data-hero-fade className="mt-7 btn-row flex flex-wrap gap-2.5">
               <button type="button" className="btn btn-ouro" onClick={() => onReserve(CAFE_OFF ? ALMOCO.id : CAFE.id)}>
                 <Roll>{CAFE_OFF ? 'Reservar o almoço' : 'Reservar o café ou almoço'}</Roll>
                 <span className="sq" aria-hidden="true"><Arrow /></span>

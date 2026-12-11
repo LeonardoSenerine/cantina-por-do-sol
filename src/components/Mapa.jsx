@@ -24,7 +24,7 @@ export default function Mapa() {
           <p className="mt-6 text-pedra">
             {ADDRESS.line}<br />{ADDRESS.city}, CEP {ADDRESS.cep}
           </p>
-          <div className="mt-8 flex flex-wrap gap-2.5">
+          <div className="mt-8 btn-row flex flex-wrap gap-2.5">
             <a href={ADDRESS.route} target="_blank" rel="noopener" className="btn btn-ouro">
               <Roll>Traçar rota</Roll>
               <span className="sq" aria-hidden="true"><Arrow /></span>

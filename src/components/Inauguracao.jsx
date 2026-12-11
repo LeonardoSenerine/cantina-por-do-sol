@@ -46,7 +46,7 @@ export default function Inauguracao({ onReserve }) {
             <figcaption className="mt-2 text-[14px] text-pedra">Reportagem do Canal Ideal sobre a inauguração</figcaption>
           </figure>
 
-          <div data-reveal className="mt-10 flex flex-wrap gap-2.5">
+          <div data-reveal className="mt-10 btn-row flex flex-wrap gap-2.5">
             <button type="button" onClick={() => onReserve(CAFE.id)} className="btn btn-ouro">
               <Roll>Reservar o café colonial</Roll>
               <span className="sq" aria-hidden="true"><Arrow /></span>
