@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap, useGSAP, getLenis, prefersReduced } from '../lib/motion'
-import { EXPERIENCES, KIDS, PIZZA, WHATSAPP, priceOn, slotsFor } from '../data/site'
+import { EXPERIENCES, KIDS, PIZZA, WHATSAPP, isClosedOn, priceOn, slotsFor } from '../data/site'
 import { Arrow } from './Logo'
 
 const BOOKABLE = EXPERIENCES
@@ -18,11 +18,12 @@ const parseISO = (s) => {
 // próxima data válida para a experiência, a partir de hoje
 const nextDateFor = (exp) => {
   const d = parseISO(todayISO())
-  for (let i = 0; i < 8; i++) {
-    if (exp.weekdays.includes(d.getDay())) break
+  const iso = () => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  for (let i = 0; i < 30; i++) {
+    if (exp.weekdays.includes(d.getDay()) && !isClosedOn(exp, iso())) break
     d.setDate(d.getDate() + 1)
   }
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  return iso()
 }
 // valor por pessoa: o do dia escolhido ou, sem data válida, a lista de valores
 const samePrice = (exp) => exp.prices.every((p) => p.price === exp.prices[0].price)
@@ -142,6 +143,8 @@ export default function ReserveDrawer({ state, onClose }) {
     else if (form.date < todayISO()) err.date = 'Escolha uma data a partir de hoje.'
     else if (!exp.weekdays.includes(parseISO(form.date).getDay()))
       err.date = `O ${exp.name.toLowerCase()} acontece ${exp.days.toLowerCase()}. Escolha outro dia.`
+    else if (isClosedOn(exp, form.date))
+      err.date = `Não teremos ${exp.name.toLowerCase()} neste dia. Escolha outra data.`
     if (!(form.adults >= 1)) err.adults = 'Informe pelo menos 1 adulto.'
     if (form.name.trim().length < 2) err.name = 'Escreva seu nome para a reserva.'
     setErrors(err)

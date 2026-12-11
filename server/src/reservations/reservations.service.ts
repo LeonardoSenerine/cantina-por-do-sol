@@ -8,6 +8,7 @@ import { addDays, isISODate, nowIn, weekdayOf } from '../common/dates.js';
 import type { Env } from '../config/env.js';
 import {
   findExperience,
+  isClosedOn,
   slotsFor,
   type Experience,
 } from '../experiences/experiences.data.js';
@@ -78,6 +79,8 @@ export class ReservationsService {
     if (!exp.weekdays.includes(weekdayOf(dto.date))) {
       fail('date', `${exp.name} só acontece ${exp.days.toLowerCase()}`);
     }
+    if (isClosedOn(exp, dto.date))
+      fail('date', `Não teremos ${exp.name.toLowerCase()} neste dia`);
     if (!slotsFor(exp, weekdayOf(dto.date)).includes(dto.time))
       fail('time', 'Horário indisponível para esta experiência');
 

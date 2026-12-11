@@ -2,7 +2,10 @@ import { Arrow } from './Logo'
 import Roll from './Roll'
 import Price from './Price'
 import { scrollToId } from '../lib/motion'
-import { CAFE, KIDS, PIZZA, SATURDAY, SUNDAY } from '../data/site'
+import { AVISO, CAFE, KIDS, PIZZA, SATURDAY, SUNDAY } from '../data/site'
+
+// data de hoje no formato AAAA-MM-DD, no fuso de quem visita
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
 
 // o café da tarde acontece no sábado e no domingo, com horários diferentes
 const ROWS = SUNDAY.map((m) =>
@@ -14,6 +17,7 @@ const ROWS = SUNDAY.map((m) =>
 // Topo em clima de inauguração: quem entra já vê os momentos do fim de semana,
 // como funcionam e quanto custam. O título fica como está (é o LCP).
 export default function Hero({ onReserve }) {
+  const aviso = AVISO && today() <= AVISO.until
   return (
     <section id="inicio" className="pt-[calc(env(safe-area-inset-top,0px)+76px)] md:pt-[88px]">
       {/* no celular a foto fica ao fundo, com o texto por cima; a partir de md, lado a lado */}
@@ -31,6 +35,11 @@ export default function Hero({ onReserve }) {
             <h1 data-hero-title className="mt-5 text-[clamp(38px,4.4vw,70px)]">
               Onde o sabor encontra uma vista inesquecível
             </h1>
+            {aviso && (
+              <p data-hero-fade role="status" className="mt-5 max-w-[520px] border-l-2 border-ouro bg-areia px-4 py-3 text-[15px] font-medium text-basalto">
+                {AVISO.text}
+              </p>
+            )}
             <p data-hero-fade className="mt-6 max-w-[500px] text-[18px] text-pedra max-md:hidden">
               O café colonial ganhou casa nova. No domingo, o dia tem três momentos, e o café da tarde agora também é servido no sábado:
             </p>

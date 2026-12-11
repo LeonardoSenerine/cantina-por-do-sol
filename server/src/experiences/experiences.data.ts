@@ -11,6 +11,7 @@ export interface Experience {
   slots: string[];
   // horários de um dia específico, quando diferem de `slots`
   slotsByDay?: Partial<Record<number, string[]>>;
+  closedDates?: string[];
 }
 
 export const EXPERIENCE_IDS = ['cafe', 'almoco', 'pizza'] as const;
@@ -35,6 +36,8 @@ export const EXPERIENCES: Experience[] = [
       '17:00',
     ],
     slotsByDay: { 6: ['14:00', '14:30', '15:00', '15:30', '16:00'] },
+    // datas em que o café não acontece
+    closedDates: ['2026-12-12', '2026-12-13'],
   },
   {
     id: 'almoco',
@@ -66,6 +69,9 @@ export const EXPERIENCES: Experience[] = [
 // horários de reserva da experiência num dia da semana
 export const slotsFor = (exp: Experience, weekday: number) =>
   exp.slotsByDay?.[weekday] ?? exp.slots;
+
+export const isClosedOn = (exp: Experience, date: string) =>
+  Boolean(exp.closedDates?.includes(date));
 
 export const findExperience = (id: string) =>
   EXPERIENCES.find((e) => e.id === id);

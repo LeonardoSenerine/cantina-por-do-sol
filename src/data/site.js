@@ -38,6 +38,8 @@ export const CAFE = {
   weekdays: [0, 6],
   slots: ['08:00', '08:30', '09:00', '09:30', '15:00', '15:30', '16:00', '16:30', '17:00'],
   slotsByDay: { 6: ['14:00', '14:30', '15:00', '15:30', '16:00'] },
+  // datas em que o café não acontece (formato AAAA-MM-DD)
+  closedDates: ['2026-12-12', '2026-12-13'],
   slot: '09:00',
   prices: [
     { label: 'Sábado', on: 'no sábado', weekdays: [6], price: 'R$ 59,90' },
@@ -77,6 +79,15 @@ export const priceOn = (exp, weekday) => exp.prices.find((p) => p.weekdays.inclu
 
 // horários de reserva da experiência num dia da semana
 export const slotsFor = (exp, weekday) => exp.slotsByDay?.[weekday] ?? exp.slots
+
+// a experiência está fechada nesta data ('AAAA-MM-DD')?
+export const isClosedOn = (exp, date) => Boolean(exp.closedDates?.includes(date))
+
+// Aviso temporário no topo do site. Aparece até o fim do dia `until` e some sozinho depois.
+export const AVISO = {
+  until: '2026-12-13',
+  text: 'Neste fim de semana (12 e 13/12) não teremos café colonial, nem de manhã nem à tarde. O almoço de domingo e o rodízio de pizzas seguem normalmente.',
+}
 
 // O domingo, na ordem do dia
 export const SUNDAY = [
