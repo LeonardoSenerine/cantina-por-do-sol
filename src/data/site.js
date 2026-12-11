@@ -94,7 +94,7 @@ export const isClosedOn = (exp, date) => Boolean(exp.closedDates?.includes(date)
 // Aviso temporário no topo do site. Aparece até o fim do dia `until` e some sozinho depois.
 export const AVISO = {
   until: '2026-12-13',
-  text: 'Neste fim de semana (12 e 13/12) o almoço de domingo e o rodízio de pizzas seguem normalmente.',
+  text: 'Neste fim de semana (12 e 13/12) o almoço de domingo e o rodízio de pizzas seguem normalmente. Os cafés voltam no próximo fim de semana, dias 19 e 20/12.',
 }
 
 // O domingo, na ordem do dia
